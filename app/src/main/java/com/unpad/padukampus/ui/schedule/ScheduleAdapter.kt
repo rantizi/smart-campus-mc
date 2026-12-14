@@ -41,9 +41,9 @@ class ScheduleAdapter(
                 when {
                     item.dibatalkan -> R.string.schedule_cancelled to R.color.pk_galat
                     item.jenisPerubahan == JenisPerubahan.PINDAH_RUANG ->
-                        R.string.schedule_moved to R.color.pk_primer
+                        R.string.schedule_moved to R.color.pk_primer_teks
                     item.jenisPerubahan == JenisPerubahan.GANTI_JAM ->
-                        R.string.schedule_time_changed to R.color.pk_primer
+                        R.string.schedule_time_changed to R.color.pk_primer_teks
                     else -> null to R.color.pk_teks_sekunder
                 }
             val note =

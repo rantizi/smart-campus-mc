@@ -15,6 +15,7 @@ import com.unpad.padukampus.R
 import com.unpad.padukampus.core.constants.AppConstants
 import com.unpad.padukampus.core.util.DateTimeUtils
 import com.unpad.padukampus.data.local.entity.TugasEntity
+import com.unpad.padukampus.data.repository.KelasHarian
 import com.unpad.padukampus.ui.main.MainActivity
 import com.unpad.padukampus.ui.tasks.TaskFormFragmentArgs
 
@@ -29,6 +30,15 @@ class NotificationHelper(private val context: Context) {
                     AppConstants.REMINDER_CHANNEL_ID,
                     "Pengingat tugas",
                     NotificationManager.IMPORTANCE_DEFAULT,
+                )
+            )
+        context
+            .getSystemService(NotificationManager::class.java)
+            .createNotificationChannel(
+                NotificationChannel(
+                    AppConstants.CLASS_REMINDER_CHANNEL_ID,
+                    "Pengingat kelas",
+                    NotificationManager.IMPORTANCE_HIGH,
                 )
             )
     }
@@ -70,6 +80,36 @@ class NotificationHelper(private val context: Context) {
         }
     }
 
+    /** Pengingat sebelum kelas dimulai (FR-07); ketuk untuk membuka layar Jadwal. */
+    fun showClassReminder(kelas: KelasHarian) {
+        if (!canPost()) return
+        val pendingIntent =
+            NavDeepLinkBuilder(context)
+                .setComponentName(MainActivity::class.java)
+                .setGraph(R.navigation.nav_graph)
+                .setDestination(R.id.scheduleFragment)
+                .createPendingIntent()
+        val judul = context.getString(R.string.class_reminder_title, kelas.jamMulai.toString())
+        val isi =
+            context.getString(R.string.class_reminder_text, kelas.mataKuliah, kelas.lokasiLabel)
+        val notification =
+            NotificationCompat.Builder(context, AppConstants.CLASS_REMINDER_CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle(judul)
+                .setContentText(kelas.mataKuliah)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(isi))
+                .setCategory(NotificationCompat.CATEGORY_REMINDER)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(true)
+                .build()
+        try {
+            NotificationManagerCompat.from(context).notify(kelas.id, CLASS_NOTIFICATION_ID, notification)
+        } catch (_: SecurityException) {
+            /* Izin dapat dicabut di antara pemeriksaan dan notify. */
+        }
+    }
+
     fun cancelTask(id: String) {
         NotificationManagerCompat.from(context).cancel(id, 1)
     }
@@ -79,3 +119,5 @@ class NotificationHelper(private val context: Context) {
         delivered.edit { clear() }
     }
 }
+
+private const val CLASS_NOTIFICATION_ID = 2

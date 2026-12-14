@@ -15,8 +15,8 @@ android {
         applicationId = "com.unpad.padukampus"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     compileOptions {
@@ -29,6 +29,10 @@ android {
             // mengaburkan nama kelas. Aturan tambahan di proguard-rules.pro.
             isMinifyEnabled = true
             isShrinkResources = true
+            // APK demo dibagikan langsung ke tim (bukan Play Store), jadi ditandatangani kunci
+            // debug agar bisa dipasang menimpa APK debug sebelumnya. Untuk Play Store ganti
+            // dengan kunci rilis sendiri.
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

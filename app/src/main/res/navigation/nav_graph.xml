@@ -10,6 +10,7 @@
     <fragment android:id="@+id/scheduleFragment" android:name="com.unpad.padukampus.ui.schedule.ScheduleFragment" android:label="@string/jadwal">
         <action android:id="@+id/action_schedule_to_scheduleForm" app:destination="@id/scheduleFormFragment" />
         <action android:id="@+id/action_schedule_to_changeForm" app:destination="@id/changeFormFragment" />
+        <action android:id="@+id/action_schedule_to_courseList" app:destination="@id/courseListFragment" />
     </fragment>
     <fragment android:id="@+id/taskListFragment" android:name="com.unpad.padukampus.ui.tasks.TaskListFragment" android:label="@string/tugas">
         <action android:id="@+id/action_taskList_to_taskForm" app:destination="@id/taskFormFragment" />
@@ -30,4 +31,6 @@
         <!-- yyyy-MM-dd; kosong berarti tanggal hari ini (WIB). -->
         <argument android:name="tanggal" app:argType="string" android:defaultValue="" />
     </fragment>
+    <!-- Kelola Mata Kuliah (FR-02): hapus mata kuliah beserta jadwal dan tugasnya. -->
+    <fragment android:id="@+id/courseListFragment" android:name="com.unpad.padukampus.ui.schedule.CourseListFragment" android:label="@string/course_title" />
 </navigation>

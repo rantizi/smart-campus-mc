@@ -13,6 +13,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.unpad.padukampus.R
 import com.unpad.padukampus.databinding.FragmentLoginBinding
 import com.unpad.padukampus.di.appContainer
+import com.unpad.padukampus.di.loginFactory
 import kotlinx.coroutines.launch
 
 class LoginFragment : Fragment(R.layout.fragment_login) {

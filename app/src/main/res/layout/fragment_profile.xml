@@ -24,7 +24,7 @@
                     android:layout_marginTop="8dp" android:accessibilityLiveRegion="polite"
                     android:textAppearance="@style/TextAppearance.PaduKampus.Isi" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/sync"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/Widget.PaduKampus.Button.Outlined"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="8dp" android:minHeight="48dp" android:text="@string/profile_sync" />
             </LinearLayout>
@@ -63,7 +63,7 @@
             android:textAppearance="@style/TextAppearance.PaduKampus.Isi" />
 
         <com.google.android.material.button.MaterialButton android:id="@+id/logout"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            style="@style/Widget.PaduKampus.Button.Outlined"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="24dp" android:minHeight="56dp" android:text="@string/profile_logout"
             android:textColor="@color/pk_galat" app:strokeColor="@color/pk_galat" app:cornerRadius="28dp" />

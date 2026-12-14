@@ -1,5 +1,6 @@
 package com.unpad.padukampus.data.local.relation
 
+import androidx.room.ColumnInfo
 import androidx.room.Embedded
 import androidx.room.Relation
 import com.unpad.padukampus.data.local.entity.*
@@ -28,4 +29,11 @@ data class JadwalDetail(
         entity = PerubahanJadwalEntity::class,
     )
     val perubahan: List<PerubahanJadwalDetail>,
+)
+
+/** Mata kuliah beserta jumlah jadwal dan tugas aktif (layar Kelola Mata Kuliah, FR-02). */
+data class MataKuliahRingkasan(
+    @Embedded val mataKuliah: MataKuliahEntity,
+    @ColumnInfo(name = "jumlah_jadwal") val jumlahJadwal: Int,
+    @ColumnInfo(name = "jumlah_tugas") val jumlahTugas: Int,
 )

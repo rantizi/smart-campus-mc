@@ -3,6 +3,7 @@ package com.unpad.padukampus.data.local.dao
 import androidx.room.*
 import com.unpad.padukampus.data.local.entity.*
 import com.unpad.padukampus.data.local.relation.JadwalDetail
+import com.unpad.padukampus.data.local.relation.MataKuliahRingkasan
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -87,4 +88,48 @@ interface JadwalDao {
             "WHERE id = :id"
     )
     suspend fun hapusJadwal(id: String, now: Long)
+
+    // Daftar Kelola Mata Kuliah (FR-02): mata kuliah yang punya jadwal tampil paling atas.
+    @Query(
+        """
+        SELECT m.*,
+          (SELECT COUNT(*) FROM jadwal j WHERE j.mata_kuliah_id = m.id AND j.is_deleted = 0)
+            AS jumlah_jadwal,
+          (SELECT COUNT(*) FROM tugas t WHERE t.mata_kuliah_id = m.id AND t.is_deleted = 0)
+            AS jumlah_tugas
+        FROM mata_kuliah m WHERE m.is_deleted = 0
+        ORDER BY jumlah_jadwal > 0 DESC, m.nama COLLATE NOCASE
+    """
+    )
+    fun observeRingkasanMataKuliah(): Flow<List<MataKuliahRingkasan>>
+
+    // Hapus lunak mata kuliah beserta jadwal, perubahan, dan tugasnya (FR-02). updated_at selalu
+    // naik agar tombstone menang saat sinkronisasi.
+    @Query(
+        "UPDATE mata_kuliah SET is_deleted = 1, updated_at = MAX(:now, updated_at + 1), " +
+            "sync_status = 'PENDING' WHERE id = :id AND is_deleted = 0"
+    )
+    suspend fun hapusMataKuliah(id: String, now: Long): Int
+
+    @Query(
+        "UPDATE perubahan_jadwal SET is_deleted = 1, updated_at = MAX(:now, updated_at + 1), " +
+            "sync_status = 'PENDING' WHERE is_deleted = 0 AND jadwal_id IN " +
+            "(SELECT id FROM jadwal WHERE mata_kuliah_id = :mataKuliahId)"
+    )
+    suspend fun hapusPerubahanMataKuliah(mataKuliahId: String, now: Long)
+
+    @Query(
+        "UPDATE jadwal SET is_deleted = 1, updated_at = MAX(:now, updated_at + 1), " +
+            "sync_status = 'PENDING' WHERE mata_kuliah_id = :mataKuliahId AND is_deleted = 0"
+    )
+    suspend fun hapusJadwalMataKuliah(mataKuliahId: String, now: Long)
+
+    @Query("SELECT id FROM tugas WHERE mata_kuliah_id = :mataKuliahId AND is_deleted = 0")
+    suspend fun idTugasMataKuliah(mataKuliahId: String): List<String>
+
+    @Query(
+        "UPDATE tugas SET is_deleted = 1, updated_at = MAX(:now, updated_at + 1), " +
+            "sync_status = 'PENDING' WHERE mata_kuliah_id = :mataKuliahId AND is_deleted = 0"
+    )
+    suspend fun hapusTugasMataKuliah(mataKuliahId: String, now: Long)
 }

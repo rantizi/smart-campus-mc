@@ -51,6 +51,22 @@
     <string name="change_note">Catatan</string>
     <string name="change_remove">Hapus perubahan pada tanggal ini</string>
 
+    <string name="course_manage">Mata kuliah</string>
+    <string name="course_title">Kelola mata kuliah</string>
+    <string name="course_hint">Tambah atau ubah mata kuliah lewat Form Jadwal. Menghapus mata kuliah ikut menghapus jadwal dan tugasnya.</string>
+    <string name="course_search">Cari nama atau kode</string>
+    <string name="course_count">%1$d mata kuliah</string>
+    <string name="course_empty">Tidak ada mata kuliah yang cocok.</string>
+    <string name="course_detail">%1$s%2$d SKS · %3$d jadwal · %4$d tugas</string>
+    <string name="course_delete">Hapus %1$s</string>
+    <string name="course_delete_title">Hapus mata kuliah?</string>
+    <string name="course_delete_confirm">%1$s akan dihapus beserta %2$d jadwal dan %3$d tugasnya. Tindakan ini juga tersinkron ke akun cloud.</string>
+    <string name="course_delete_action">Hapus</string>
+    <string name="course_deleted">%1$s dihapus</string>
+
+    <string name="class_reminder_title">Kelas mulai pukul %1$s WIB</string>
+    <string name="class_reminder_text">%1$s\n%2$s</string>
+
     <string name="form_cancel">Batal</string>
     <string name="form_save">Simpan</string>
     <string name="form_loading">Memuat data…</string>

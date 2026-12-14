@@ -1,8 +1,11 @@
 package com.unpad.padukampus.ui.schedule
 
+import android.Manifest
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
+import androidx.activity.result.contract.ActivityResultContracts
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.EditText
@@ -19,6 +22,7 @@ import com.unpad.padukampus.R
 import com.unpad.padukampus.data.local.relation.RuanganDetail
 import com.unpad.padukampus.databinding.FragmentScheduleFormBinding
 import com.unpad.padukampus.di.appContainer
+import com.unpad.padukampus.di.scheduleFormFactory
 import kotlinx.coroutines.launch
 
 class ScheduleFormFragment : Fragment(R.layout.fragment_schedule_form) {
@@ -29,6 +33,10 @@ class ScheduleFormFragment : Fragment(R.layout.fragment_schedule_form) {
     private val model: ScheduleFormViewModel by viewModels {
         appContainer.scheduleFormFactory(args.jadwalId)
     }
+
+    // Pengingat kelas (FR-07) butuh izin notifikasi di Android 13+; jadwal tetap tersimpan
+    // walau izin ditolak.
+    private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val ui = FragmentScheduleFormBinding.bind(view)
@@ -53,7 +61,11 @@ class ScheduleFormFragment : Fragment(R.layout.fragment_schedule_form) {
         ui.start.bind { value -> model.updateDraft { it.copy(jamMulai = value) } }
         ui.end.bind { value -> model.updateDraft { it.copy(jamSelesai = value) } }
         ui.reminder.bind { value -> model.updateDraft { it.copy(pengingatMenit = value) } }
-        ui.save.setOnClickListener { model.save() }
+        ui.save.setOnClickListener {
+            model.save()
+            if (Build.VERSION.SDK_INT >= 33 && !appContainer.notifications.canPost())
+                permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
         ui.cancel.setOnClickListener { findNavController().popBackStack() }
         ui.course.setOnItemClickListener { parent, _, position, _ ->
             model.pilihMataKuliah(parent.getItemAtPosition(position).toString())

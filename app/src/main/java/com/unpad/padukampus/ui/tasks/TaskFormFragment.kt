@@ -22,6 +22,7 @@ import androidx.navigation.fragment.navArgs
 import com.unpad.padukampus.R
 import com.unpad.padukampus.databinding.FragmentTaskFormBinding
 import com.unpad.padukampus.di.appContainer
+import com.unpad.padukampus.di.taskFactory
 import kotlinx.coroutines.launch
 
 class TaskFormFragment : Fragment(R.layout.fragment_task_form) {

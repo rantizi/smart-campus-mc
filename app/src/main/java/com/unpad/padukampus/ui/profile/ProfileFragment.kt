@@ -15,6 +15,7 @@ import com.unpad.padukampus.R
 import com.unpad.padukampus.core.constants.AppConstants
 import com.unpad.padukampus.databinding.FragmentProfileBinding
 import com.unpad.padukampus.di.appContainer
+import com.unpad.padukampus.di.profileFactory
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter

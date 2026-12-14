@@ -20,6 +20,7 @@ import com.unpad.padukampus.data.local.relation.JadwalDetail
 import com.unpad.padukampus.data.model.JenisPerubahan
 import com.unpad.padukampus.databinding.FragmentChangeFormBinding
 import com.unpad.padukampus.di.appContainer
+import com.unpad.padukampus.di.changeFormFactory
 import kotlinx.coroutines.launch
 
 class ChangeFormFragment : Fragment(R.layout.fragment_change_form) {

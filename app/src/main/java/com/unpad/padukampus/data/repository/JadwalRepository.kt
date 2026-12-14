@@ -6,6 +6,7 @@ import com.unpad.padukampus.core.util.DateTimeUtils
 import com.unpad.padukampus.data.local.db.PaduKampusDatabase
 import com.unpad.padukampus.data.local.entity.*
 import com.unpad.padukampus.data.local.relation.JadwalDetail
+import com.unpad.padukampus.data.local.relation.MataKuliahRingkasan
 import com.unpad.padukampus.data.local.relation.RuanganDetail
 import com.unpad.padukampus.data.model.JenisPerubahan
 import java.time.Clock
@@ -89,6 +90,15 @@ interface JadwalRepository {
 
     fun observeMataKuliah(): Flow<List<MataKuliahEntity>>
 
+    /** Mata kuliah aktif beserta jumlah jadwal dan tugasnya (FR-02). */
+    fun observeRingkasanMataKuliah(): Flow<List<MataKuliahRingkasan>>
+
+    /**
+     * Hapus lunak mata kuliah beserta seluruh jadwal, perubahan jadwal, dan tugasnya (FR-02).
+     * Pengingat tugas yang ikut terhapus dibatalkan.
+     */
+    suspend fun hapusMataKuliah(id: String)
+
     suspend fun simpanMataKuliah(value: MataKuliahEntity)
 
     suspend fun simpanJadwal(value: JadwalEntity)
@@ -118,8 +128,11 @@ interface JadwalRepository {
     suspend fun seedKurikulum(daftar: List<MataKuliahEntity>)
 }
 
-class OfflineJadwalRepository(private val database: PaduKampusDatabase, private val clock: Clock) :
-    JadwalRepository {
+class OfflineJadwalRepository(
+    private val database: PaduKampusDatabase,
+    private val clock: Clock,
+    private val onTugasDihapus: (String) -> Unit = {},
+) : JadwalRepository {
     private val dao = database.jadwalDao()
 
     override fun observeJadwal(tanggal: LocalDate) =
@@ -131,6 +144,22 @@ class OfflineJadwalRepository(private val database: PaduKampusDatabase, private 
         observeJadwal(tanggal).map { JadwalResolver.nextClass(it, after) }
 
     override fun observeMataKuliah() = dao.observeMataKuliah()
+
+    override fun observeRingkasanMataKuliah() = dao.observeRingkasanMataKuliah()
+
+    override suspend fun hapusMataKuliah(id: String) {
+        val tugas =
+            database.withTransaction {
+                val now = clock.millis()
+                val tugas = dao.idTugasMataKuliah(id)
+                if (dao.hapusMataKuliah(id, now) == 0) return@withTransaction emptyList()
+                dao.hapusPerubahanMataKuliah(id, now)
+                dao.hapusJadwalMataKuliah(id, now)
+                dao.hapusTugasMataKuliah(id, now)
+                tugas
+            }
+        tugas.forEach(onTugasDihapus)
+    }
 
     override suspend fun simpanMataKuliah(value: MataKuliahEntity) {
         require(value.nama.isNotBlank() && value.sks in 0..24) { "Mata kuliah tidak valid" }

@@ -20,6 +20,7 @@ class PaduKampusApp : Application() {
         container.notifications.createChannel()
         configureMap()
         container.pantauPerubahanLokal()
+        container.pengingatKelas.pantau()
         applicationScope.launch {
             try {
                 container.kampusRepository.seedDataAwal()

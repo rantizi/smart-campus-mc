@@ -6,7 +6,7 @@
         android:padding="16dp">
         <TextView android:id="@+id/form_title" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="@string/schedule_form_title" android:textAppearance="@style/TextAppearance.PaduKampus.JudulLayar" />
-        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.PaduKampus.TextInput.Dropdown" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="8dp" android:hint="@string/schedule_course">
             <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/course" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textCapWords" android:completionThreshold="1" android:importantForAutofill="no" />
@@ -56,7 +56,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
             android:orientation="horizontal">
             <com.google.android.material.button.MaterialButton android:id="@+id/cancel"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp"
+                style="@style/Widget.PaduKampus.Button.Outlined" android:layout_width="0dp"
                 android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp"
                 android:minHeight="48dp" android:text="@string/form_cancel" />
             <com.google.android.material.button.MaterialButton android:id="@+id/save" android:layout_width="0dp"

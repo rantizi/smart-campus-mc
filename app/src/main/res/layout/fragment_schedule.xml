@@ -5,12 +5,19 @@
     android:layout_width="match_parent" android:layout_height="match_parent">
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
         android:orientation="vertical" android:padding="16dp">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/schedule_title" android:textAppearance="@style/TextAppearance.PaduKampus.JudulLayar" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/schedule_title" android:textAppearance="@style/TextAppearance.PaduKampus.JudulLayar" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/manage_courses"
+                style="@style/Widget.PaduKampus.Button.Outlined"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:minHeight="48dp" android:text="@string/course_manage" />
+        </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
             <com.google.android.material.button.MaterialButton android:id="@+id/previous"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/Widget.PaduKampus.Button.Text"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:minHeight="48dp" android:text="@string/schedule_previous_short"
                 android:contentDescription="@string/schedule_previous" />
@@ -18,7 +25,7 @@
                 android:layout_weight="1" android:gravity="center" android:accessibilityLiveRegion="polite"
                 android:textAppearance="@style/TextAppearance.PaduKampus.JudulKartu" />
             <com.google.android.material.button.MaterialButton android:id="@+id/next"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/Widget.PaduKampus.Button.Text"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:minHeight="48dp" android:text="@string/schedule_next_short"
                 android:contentDescription="@string/schedule_next" />
@@ -36,5 +43,5 @@
         android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_gravity="bottom|end" android:layout_margin="16dp"
         android:contentDescription="@string/schedule_add" app:srcCompat="@drawable/ic_add"
-        app:backgroundTint="@color/pk_primer" app:tint="@color/pk_putih" />
+        app:backgroundTint="@color/pk_primer" app:tint="@color/pk_teks" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

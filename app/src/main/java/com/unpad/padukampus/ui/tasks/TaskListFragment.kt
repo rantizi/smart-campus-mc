@@ -15,6 +15,7 @@ import com.unpad.padukampus.R
 import com.unpad.padukampus.data.repository.TugasFilter
 import com.unpad.padukampus.databinding.FragmentTaskListBinding
 import com.unpad.padukampus.di.appContainer
+import com.unpad.padukampus.di.taskFactory
 import kotlinx.coroutines.launch
 
 class TaskListFragment : Fragment(R.layout.fragment_task_list) {

@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -29,7 +30,9 @@ class MainActivity : AppCompatActivity() {
                     WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
                 )
             val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
-            view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, keyboard.bottom))
+            // Pita kuning ikut mengisi area status bar; sisi lain tetap diberi padding.
+            binding.brandBar.setPadding(0, bars.top, 0, 0)
+            view.setPadding(bars.left, 0, bars.right, maxOf(bars.bottom, keyboard.bottom))
             insets
         }
         val auth = (application as PaduKampusApp).container.authRepository
@@ -50,6 +53,10 @@ class MainActivity : AppCompatActivity() {
             )
         navController.addOnDestinationChangedListener { _, destination, _ ->
             binding.bottomNavigation.isVisible = destination.id !in tanpaMenuBawah
+            // Layar Login sudah menampilkan nama aplikasi sendiri; pita tetap mengisi status bar.
+            binding.brandBar.children.forEach {
+                it.isVisible = destination.id != R.id.loginFragment
+            }
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

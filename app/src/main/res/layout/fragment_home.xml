@@ -27,7 +27,7 @@
                 <TextView android:id="@+id/weather_meta" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="8dp" android:textAppearance="@style/TextAppearance.PaduKampus.Keterangan" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/refresh"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.PaduKampus.Button.Text"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:minHeight="48dp" android:text="@string/home_refresh" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -47,7 +47,7 @@
                 <TextView android:id="@+id/next_location" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:textAppearance="@style/TextAppearance.PaduKampus.Keterangan" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/open_map"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/Widget.PaduKampus.Button.Outlined"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_marginTop="8dp" android:minHeight="48dp" android:text="@string/home_open_map" />
             </LinearLayout>

@@ -11,7 +11,8 @@ required = {
     'core/util/DateTimeUtils.kt', 'core/util/NetworkMonitor.kt', 'core/constants/AppConstants.kt',
     'data/local/db/PaduKampusDatabase.kt', 'data/local/relation/JadwalDetail.kt', 'data/local/relation/TugasDetail.kt',
     'data/remote/api/OpenMeteoApi.kt', 'data/remote/dto/WeatherDto.kt', 'data/remote/sync/CloudSyncManager.kt',
-    'worker/TaskReminderWorker.kt', 'worker/TaskReminderScheduler.kt', 'worker/NotificationHelper.kt', 'ui/main/MainActivity.kt',
+    'worker/TaskReminderWorker.kt', 'worker/TaskReminderScheduler.kt',
+    'worker/ClassReminderWorker.kt', 'worker/ClassReminderScheduler.kt', 'worker/ClassReminderPlanner.kt', 'worker/NotificationHelper.kt', 'ui/main/MainActivity.kt',
     # Minggu 3: Firebase Auth + Firestore (FR-01, FR-11)
     'data/repository/AuthRepository.kt', 'data/local/dao/SyncDao.kt', 'data/remote/sync/SyncMapper.kt',
     'data/remote/sync/SyncRemoteDataSource.kt', 'worker/SyncWorker.kt', 'core/util/AuthValidator.kt',
@@ -23,7 +24,8 @@ for domain in ['Kampus','Jadwal','Tugas','Cuaca']:
 for feature, names in {
     'home':['HomeFragment','HomeViewModel','HomeUiState'],
     'schedule':['ScheduleFragment','ScheduleViewModel','ScheduleUiState','ScheduleAdapter',
-                 'ScheduleFormFragment','ScheduleFormViewModel','ChangeFormFragment','ChangeFormViewModel'],
+                 'ScheduleFormFragment','ScheduleFormViewModel','ChangeFormFragment','ChangeFormViewModel',
+                 'CourseListFragment','CourseListViewModel','CourseAdapter'],
     'tasks':['TaskListFragment','TaskFormFragment','TaskViewModel','TaskUiState','TaskAdapter'],
     'map':['MapFragment','MapViewModel','MapUiState','RoomAdapter'],
     'profile':['ProfileFragment','ProfileViewModel','ProfileUiState'],
@@ -47,7 +49,7 @@ android = '{http://schemas.android.com/apk/res/android}'
 graph = ET.parse(MAIN/'res/navigation/nav_graph.xml').getroot()
 destinations = graph.findall('fragment')
 ids = {node.attrib[android+'id'].split('/')[-1] for node in destinations}
-assert len(destinations) == 9  # Login + 5 menu utama + Form Tugas, Form Jadwal, Form Perubahan
+assert len(destinations) == 10  # Login + 5 menu utama + Form Tugas, Form Jadwal, Form Perubahan, Kelola Mata Kuliah
 menu = ET.parse(MAIN/'res/menu/bottom_navigation.xml').getroot()
 assert len(menu) == 5 and all(node.attrib[android+'id'].split('/')[-1] in ids for node in menu)
 for node in destinations:
@@ -59,9 +61,9 @@ schedule_list = (PACKAGE/'ui/schedule/ScheduleFragment.kt').read_text()
 assert 'ScheduleFragmentDirections' in schedule_list
 for form in ['ScheduleFormFragment', 'ChangeFormFragment']:
     assert 'by navArgs()' in (PACKAGE/f'ui/schedule/{form}.kt').read_text(), form
-# Laporan 1 Tabel 5: palet dan tema terang; Tabel 6: peta osmdroid.
+# Palet kuning-putih (nuansa LIVE Unpad, menggantikan Laporan 1 Tabel 5) dan tema terang; Tabel 6: peta osmdroid.
 colors = (MAIN/'res/values/colors.xml').read_text().upper()
-for value in ['#1A5C8A', '#F2B705', '#B3261E', '#2E7D32', '#F6F8FB', '#5F6368']:
+for value in ['#E3A600', '#8A5F00', '#B3261E', '#2E7D32', '#FFFFFF', '#5F6368']:
     assert value in colors, value
 assert 'Theme.MaterialComponents.Light' in (MAIN/'res/values/themes.xml').read_text()
 for path in (PACKAGE/'ui').rglob('*.kt'):
@@ -90,4 +92,4 @@ rules = (ROOT/'firestore.rules').read_text()
 assert 'request.auth.uid == uid' in rules and 'allow delete: if false' in rules
 for path in (PACKAGE/'ui').rglob('*.kt'):
     assert not re.search(r'import com\.google\.firebase', path.read_text()), path
-print(f'PASS: {len(required)} required files, seven entities, MVVM boundaries, nine destinations, Firebase boundaries, Safe Args, XML and build baseline.')
+print(f'PASS: {len(required)} required files, seven entities, MVVM boundaries, ten destinations, Firebase boundaries, Safe Args, XML and build baseline.')

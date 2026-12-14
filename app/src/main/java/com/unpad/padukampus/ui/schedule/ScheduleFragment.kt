@@ -14,6 +14,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.unpad.padukampus.R
 import com.unpad.padukampus.databinding.FragmentScheduleBinding
 import com.unpad.padukampus.di.appContainer
+import com.unpad.padukampus.di.scheduleFactory
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.launch
@@ -60,6 +61,9 @@ class ScheduleFragment : Fragment(R.layout.fragment_schedule) {
         ui.schedules.adapter = adapter
         ui.previous.setOnClickListener { model.shiftDay(-1) }
         ui.next.setOnClickListener { model.shiftDay(1) }
+        ui.manageCourses.setOnClickListener {
+            findNavController().navigate(ScheduleFragmentDirections.actionScheduleToCourseList())
+        }
         ui.addSchedule.setOnClickListener {
             findNavController()
                 .navigate(ScheduleFragmentDirections.actionScheduleToScheduleForm(jadwalId = ""))

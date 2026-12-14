@@ -18,6 +18,7 @@ import com.unpad.padukampus.core.util.DateTimeUtils
 import com.unpad.padukampus.data.model.JenisPerubahan
 import com.unpad.padukampus.databinding.FragmentHomeBinding
 import com.unpad.padukampus.di.appContainer
+import com.unpad.padukampus.di.homeFactory
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.launch

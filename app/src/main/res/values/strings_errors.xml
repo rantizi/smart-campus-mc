@@ -9,6 +9,8 @@
     <string name="error_schedule_read">Jadwal belum dapat dibaca</string>
     <string name="error_schedule_delete">Jadwal belum dapat dihapus</string>
     <string name="error_schedule_unavailable">Jadwal telah dihapus atau belum dapat dibaca.</string>
+    <string name="error_course_read">Mata kuliah belum dapat dibaca</string>
+    <string name="error_course_delete">Mata kuliah belum dapat dihapus</string>
     <string name="error_schedule_save">Jadwal belum dapat disimpan</string>
     <string name="error_credits_number">SKS harus berupa angka</string>
     <string name="error_rooms_read">Data ruangan belum dapat dibaca</string>

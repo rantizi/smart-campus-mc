@@ -17,6 +17,7 @@ import com.unpad.padukampus.data.local.entity.GedungEntity
 import com.unpad.padukampus.data.local.relation.RuanganDetail
 import com.unpad.padukampus.databinding.FragmentMapBinding
 import com.unpad.padukampus.di.appContainer
+import com.unpad.padukampus.di.mapFactory
 import kotlinx.coroutines.launch
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint

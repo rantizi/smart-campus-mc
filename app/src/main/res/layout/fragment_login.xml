@@ -16,7 +16,7 @@
             android:textAppearance="@style/TextAppearance.PaduKampus.Isi" />
 
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/email_layout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.PaduKampus.TextInput"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="32dp" android:hint="@string/auth_email">
             <com.google.android.material.textfield.TextInputEditText android:id="@+id/email"
@@ -25,7 +25,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout android:id="@+id/password_layout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.PaduKampus.TextInput"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="8dp" android:hint="@string/auth_password"
             app:endIconMode="password_toggle" app:helperText="@string/auth_password_helper">
@@ -45,7 +45,7 @@
         <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginTop="8dp" android:visibility="gone" android:contentDescription="@string/auth_loading" />
         <com.google.android.material.button.MaterialButton android:id="@+id/switch_mode"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.PaduKampus.Button.Text"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:minHeight="48dp" android:text="@string/auth_switch_to_register" />
     </LinearLayout>
