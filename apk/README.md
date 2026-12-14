@@ -6,7 +6,7 @@ File `PaduKampus-1.0.0.apk` siap dipasang langsung di HP Android untuk demo. Pan
 - Minimal Android 8.0 (API 26)
 - Semua kebutuhan fungsional FR-01 sampai FR-11, termasuk hapus mata kuliah (FR-02) dan pengingat sebelum kelas (FR-07)
 - Bisa dipasang menimpa versi 0.1.0 tanpa uninstall; data dan login tetap
-- SHA-256: `b75db20bcb74a536380d0802ae928ae4210f32ef019308939b12b6561f7102a7`
+- SHA-256: `4ed4b8b029fb05cce9248f8b57d9c43e9aec684248bca124fd8987dcaa72e0bf`
 
 ## Cara pasang
 

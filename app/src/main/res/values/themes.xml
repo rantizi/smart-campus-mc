@@ -1,6 +1,6 @@
 <resources>
     <!-- Tema terang kuning-putih (nuansa LIVE Unpad); DayNight tidak dipakai agar rasio kontras tetap berlaku. -->
-    <style name="Theme.PaduKampus" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Base.Theme.PaduKampus" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/pk_primer</item>
         <item name="colorPrimaryVariant">@color/pk_primer_gelap</item>
         <item name="colorOnPrimary">@color/pk_teks</item>
@@ -15,8 +15,6 @@
         <item name="android:textColorSecondary">@color/pk_teks_sekunder</item>
         <item name="android:statusBarColor">@color/pk_primer</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">@color/pk_putih</item>
-        <item name="android:windowLightNavigationBar">true</item>
         <!-- Roboto adalah font sistem "sans-serif" di Android. -->
         <item name="android:fontFamily">sans-serif</item>
         <item name="bottomNavigationStyle">@style/Widget.PaduKampus.BottomNavigation</item>
@@ -28,6 +26,9 @@
         <item name="floatingActionButtonStyle">@style/Widget.PaduKampus.Fab</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.PaduKampus.Dialog</item>
     </style>
+
+    <!-- Android 8.0: bilah navigasi tetap gelap bawaan (ikon terang tidak bisa diubah). -->
+    <style name="Theme.PaduKampus" parent="Base.Theme.PaduKampus" />
 
     <style name="Widget.PaduKampus.BottomNavigation" parent="Widget.MaterialComponents.BottomNavigationView">
         <item name="backgroundTint">@color/pk_kartu</item>

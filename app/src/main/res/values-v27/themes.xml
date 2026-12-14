@@ -1,0 +1,7 @@
+<resources>
+    <!-- Android 8.1+: bilah navigasi putih dengan ikon gelap, menyatu dengan menu bawah. -->
+    <style name="Theme.PaduKampus" parent="Base.Theme.PaduKampus">
+        <item name="android:navigationBarColor">@color/pk_putih</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
