@@ -10,7 +10,7 @@ Metode: black box di emulator (Android 11, API 30) dan white box lewat unit test
 | C02 | NFR-04 | Email `bukan-email`, kata sandi `123`, tekan Masuk | Pesan "Format email tidak valid" dan "Kata sandi minimal 6 karakter"; Firebase tidak dipanggil | Lulus | 02-login-validasi.png |
 | C03 | FR-01 | Daftar akun baru (uji2) | Masuk ke Beranda; build debug mengisi 7 jadwal awal; 7 mata kuliah dan 7 jadwal terkirim ke `users/{uid}` | Lulus | Firestore: 7 + 7 dokumen |
 | C04 | FR-01, NFR-03 | Profil, Keluar | Kembali ke Login; tombol Back keluar dari aplikasi; penanda sinkron di perangkat kosong | Lulus | |
-| C05 | NFR-03 | Login akun uji1 setelah uji2 logout | Tugas dan jadwal uji2 tidak terlihat | Perlu uji ulang (dijalankan sebelum B-02 diperbaiki, uji1 belum menarik data apa pun; REST C15 dan unit test lulus) | |
+| C05 | NFR-03 | Login akun uji1 setelah uji2 logout | Tugas dan jadwal uji2 tidak terlihat | Perlu uji ulang (dijalankan sebelum B-02 diperbaiki, uji1 belum menarik data apa pun; REST C15 dan unit test lulus). Uji ulang 14 Des 2026 di APK 1.0.0: **lulus** (F05 di [TEST_CASE_FINAL.md](TEST_CASE_FINAL.md)) | |
 | C06 | FR-11 | Login ulang uji2 | Tugas dan jadwal uji2 kembali dari cloud tanpa menekan tombol | Gagal (B-02), lulus setelah perbaikan | 04-jadwal.png, 05-tugas.png |
 | C07 | FR-05, FR-11 | Tambah tugas lewat form saat online | Dokumen tugas muncul di Firestore kurang dari 25 detik tanpa sinkron manual | Lulus | |
 | C08 | NFR-06 | Mode pesawat, tambah tugas | Tugas tersimpan dan tampil; Profil menunjukkan "1 menunggu" | Lulus | 08-profil-luring-menunggu.png |
@@ -37,7 +37,7 @@ Metode: black box di emulator (Android 11, API 30) dan white box lewat unit test
 | C29 | FR-04 | Hapus perubahan pada tanggal itu; buka Senin berikutnya | Jadwal kembali reguler; Senin berikutnya tidak terpengaruh | Lulus | |
 | C30 | FR-02 | Menu jadwal, Hapus, konfirmasi | Dialog konfirmasi; jadwal hilang dari daftar (hapus lunak) | Lulus | |
 
-Tingkat keberhasilan akhir: 29 dari 30 skenario lulus (96,7%); C05 perlu uji ulang. Tiga skenario (C06, C13, C20) gagal pada percobaan pertama dan lulus setelah perbaikan B-01, B-02, dan B-03.
+Tingkat keberhasilan akhir: 29 dari 30 skenario lulus (96,7%); C05 perlu uji ulang (lulus saat diuji ulang 14 Desember 2026, sehingga kini 30 dari 30). Tiga skenario (C06, C13, C20) gagal pada percobaan pertama dan lulus setelah perbaikan B-01, B-02, dan B-03.
 
 ## Kinerja di emulator
 

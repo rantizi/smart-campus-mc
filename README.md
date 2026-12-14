@@ -18,7 +18,7 @@ python scripts/verify_architecture.py
 .\gradlew.bat :app:connectedDebugAndroidTest
 ```
 
-Pada Linux/macOS gunakan `bash ./gradlew`. APK debug dihasilkan pada `app/build/outputs/apk/debug/app-debug.apk`. Folder build tidak masuk Git. CI menjalankan build, unit test, lint, architecture guardrail dan kompilasi test APK.
+Pada Linux/macOS gunakan `bash ./gradlew`. APK debug dihasilkan pada `app/build/outputs/apk/debug/app-debug.apk`; `:app:assembleRelease` menghasilkan APK release (R8, sekitar 3,6 MB) yang ditandatangani kunci debug agar bisa dipasang menimpa APK debug. APK siap pasang untuk tim ada di folder `apk/`. Folder build tidak masuk Git. CI menjalankan build, unit test, lint, architecture guardrail dan kompilasi test APK.
 
 ## Baseline build
 
@@ -59,6 +59,8 @@ app/src/main/java/com/unpad/padukampus/
 
 - **Tugas**: tambah/ubah, sumber tugas, filter status, selesai dan soft delete. Draf form disimpan di SavedStateHandle. Mata kuliah baru dapat dibuat dari nama input; kode/dosen/SKS tetap kosong atau 0 sampai diisi melalui pengelolaan mata kuliah.
 - **Jadwal**: observasi Room beserta nama mata kuliah dan lokasi, penerapan pembatalan/ganti jam/pindah ruang pada tanggal tertentu, serta kelas berikutnya setelah perubahan. Form Jadwal (FR-02) dan Form Perubahan (FR-04) tersedia dari layar Jadwal.
+- **Kelola mata kuliah (FR-02)**: tombol Mata kuliah di layar Jadwal membuka daftar mata kuliah dengan pencarian; hapus lunak ikut menghapus jadwal, perubahan, dan tugasnya, lalu tersinkron ke cloud.
+- **Pengingat kelas (FR-07)**: satu pekerjaan WorkManager per jadwal untuk pertemuan berikutnya (`worker/ClassReminder*`), memakai menit pengingat di Form Jadwal. Kelas batal dilewati, ganti jam memakai jam baru; dijadwalkan ulang setiap jadwal berubah dan dibatalkan saat logout.
 - **Cuaca**: masukkan koordinat terverifikasi melalui Profil. Repository menulis respons API ke Room; Beranda mengamati cache, tetap menampilkan data luring, dan memberi status cache lama. Tidak ada koordinat kampus fiktif atau izin lokasi perangkat.
 - **Pengingat**: unique work per UUID, pemeriksaan revisi/data terkini, penanganan izin notifikasi, dan deep link Safe Args. Waktu tampil tidak dijamin tepat oleh WorkManager; perilaku perangkat belum diuji.
 - **Peta**: osmdroid + OpenStreetMap dengan penanda dari tabel gedung dan pencarian ruangan lokal; data awal PPBS Gedung A–D (koordinat OpenStreetMap) ada di `data/local/seed/KampusSeed.kt`; kode ruangan menunggu jadwal resmi.
@@ -77,5 +79,8 @@ Dokumentasi lain:
 - [Penyesuaian kode dengan Laporan 1](docs/PENYESUAIAN_LAPORAN_1.md)
 - [Firebase: project, aturan, alur sinkronisasi](docs/FIREBASE.md)
 - [Test case minggu 3](docs/TEST_CASE_MINGGU_03.md) dan [log bug minggu 3](docs/LOG_BUG_MINGGU_03.md)
+- [Test case APK final 1.0.0](docs/TEST_CASE_FINAL.md)
+- [Naskah demo 12 menit untuk 3 pembicara](docs/NASKAH_DEMO_12_MENIT.md)
+- [Cara install APK di HP](apk/CARA_INSTALL.md)
 
 Laporan Word pada `output/minggu-02/laporan/` adalah snapshot sebelum refactor ini dan dipertahankan sebagai arsip. Jangan menganggap namespace, struktur, atau status build di snapshot tersebut sebagai keadaan kode terbaru.
